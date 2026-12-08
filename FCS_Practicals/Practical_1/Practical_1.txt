@@ -1,0 +1,119 @@
+Practical 1
+Title: (a) Installation, Configuration and Customisation of Linux
+       (b) Introduction to GCC Compiler: Basics of GCC, Compilation and Execution of a Program
+       (c) Time Stamping and Automating the Execution using Makefile
+Lab No.: 1-2 (a), (b), (c)
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+==================================================================
+PART (a): Installation, Configuration and Customisation of Linux
+==================================================================
+Aim:
+To install, configure and customise a Linux operating system (Ubuntu) on a VirtualBox virtual machine.
+
+Theory:
+Linux is a free and open-source, multi-user and multitasking operating system built around the Linux
+kernel. It is distributed as ready-to-use packages called distributions (Ubuntu, Debian, Fedora, etc.).
+Ubuntu is used for all experiments in this file.
+
+Installation steps (Ubuntu in VirtualBox):
+1. Install Oracle VirtualBox on the host computer and download the Ubuntu desktop ISO image from the official website.
+2. In VirtualBox click New, enter the name of the VM, select the ISO image, and choose type Linux and version Ubuntu (64-bit).
+3. Allocate the hardware: base memory, the number of processors and a virtual hard disk (VDI, dynamically allocated).
+4. Start the VM. It boots from the ISO; select Install Ubuntu, choose the language and the keyboard layout, and select the installation type and the disk option.
+5. Select the time zone, create the user account (name, computer name and password), wait for the files to be copied, then restart and remove the ISO.
+
+Configuration after installation:
+After the first login the system is updated and the basic development tools are installed:
+  sudo apt update
+  sudo apt upgrade -y
+  sudo apt install build-essential git vim -y
+  sudo hostnamectl set-hostname ubuntu
+  sudo timedatectl set-timezone Asia/Kolkata
+
+Customisation:
+- Appearance: Settings > Appearance lets the user change the theme, the wallpaper, the icon size and the dock position.
+- Shell shortcuts: aliases can be added to the file ~/.bashrc, for example alias ll='ls -alF', and loaded with source ~/.bashrc.
+- Extra tools: GNOME Tweaks (sudo apt install gnome-tweaks) gives additional control over fonts, extensions and the top bar.
+
+Observation:
+- hostnamectl shows the installed distribution (Ubuntu 26.04.1 LTS) and that the system runs on VirtualBox (Virtualization: oracle).
+- After adding the alias to ~/.bashrc and running source, the command ll prints a long listing of the home directory including hidden files.
+- In Settings > Appearance the style was changed from Default (light) to Dark.
+- Settings > About shows hardware model VirtualBox, about 10.5 GiB of memory and a 26.8 GB disk.
+
+Result:
+Linux (Ubuntu) was installed, configured and customised, and the installed distribution and tools were verified.
+
+==================================================================
+PART (b): Introduction to GCC Compiler: Basics of GCC, Compilation and Execution of a Program
+==================================================================
+Aim:
+To understand the basics of the GCC compiler and to compile and execute a C program.
+
+Theory:
+GCC (GNU Compiler Collection) is the standard compiler of Linux. It translates a C source file into an
+executable program in four stages: preprocessing (headers and macros are expanded), compilation (C code
+to assembly), assembly (assembly to object code) and linking (object code and libraries are combined
+into the executable).
+
+GCC Options:
+  gcc file.c   - Compiles and links; creates the default output file a.out
+  -o name      - Gives the output file a chosen name
+  -Wall        - Turns on all common warning messages
+  -g           - Adds debugging information
+  -c           - Compiles only; produces an object file (.o) without linking
+  -E           - Stops after preprocessing
+  -S           - Stops after compilation; produces an assembly file (.s)
+  -O2          - Enables optimisation
+
+Installation of GCC:
+GCC is not always installed by default. On the Ubuntu system used here, gcc --version first reported that
+the command was not found. It is installed with sudo apt update and then sudo apt install build-essential,
+which installs gcc, g++ and make; after that gcc --version and make --version show the installed versions.
+
+Procedure:
+1. Create the file hello.c using an editor (nano hello.c) and type the program
+   (saved in this folder as Practical_1.c).
+2. Compile with gcc hello.c; the executable a.out is created and run with ./a.out.
+3. Compile again with gcc -Wall -o hello hello.c to enable warnings and name the executable hello, then run ./hello.
+
+Output:
+Hello Everyone, This is Operating System Practical
+
+Result:
+The GCC compiler was installed and verified, and a C program was compiled and executed.
+
+==================================================================
+PART (c): Time Stamping and Automating the Execution using Makefile
+==================================================================
+Aim:
+To study file time stamps in Linux and to automate the compilation and execution of a program using a makefile.
+
+1. Time Stamping
+Every Linux file records three time stamps: the access time (atime) is the last time the file was read,
+the modify time (mtime) is the last time its content was changed, and the change time (ctime) is the last
+time its metadata (permissions, owner, name) was changed. The stat command displays all of them together.
+The time stamps can be set manually with touch: the option -a changes the access time, -m changes the
+modify time, and -t supplies the time in the format [[CC]YY]MMDDhhmm[.ss].
+  touch -a -t 200010192015.16 File2.txt
+  touch -m -t 202210181920.10 File2.txt
+Observation: stat first shows that all time stamps are the current time. After the two touch commands,
+the access time changes to 2000-10-19 20:15:16 and the modify time changes to 2022-10-18 19:20:10, while
+the change time is updated to the current time because the metadata of the file was altered.
+
+2. Automating the Execution using Makefile
+make is a build-automation utility. It reads a file named Makefile that lists targets, their dependencies
+and the commands that build them. Make rebuilds a target only when one of its dependencies is newer than
+the target, so unchanged programs are not compiled again.
+Syntax of a rule:
+  target: dependencies
+      command
+(The command line of every rule must start with a TAB character.)
+The Makefile used is in the folder makefile_project.
+Observation: make builds the default target all, which compiles hello.c into hello. Running make again
+reports that nothing is to be done because the executable is already up to date. make clean removes the executable.
+
+Result:
+File time stamps were viewed and modified using stat and touch, and the build process was automated with a Makefile.

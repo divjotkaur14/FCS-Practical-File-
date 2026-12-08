@@ -1,0 +1,57 @@
+Practical 10
+Title: Basic Concepts of Cloud Computing: Service Models and Deployment Models
+Lab No.: 22-23
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+Aim:
+To understand the basic concepts of cloud computing, including the cloud service models (IaaS, PaaS, SaaS)
+and the deployment models, through hands-on activities.
+
+1. Introduction
+Cloud computing is the delivery of computing resources such as servers, storage, databases, networking and
+software over the Internet on a pay-as-you-use basis. The user does not buy or maintain the hardware; the
+cloud provider does. The five essential characteristics are:
+- On-demand self-service: resources are obtained by the user without human help from the provider.
+- Broad network access: services are available over the network from any device.
+- Resource pooling: the provider serves many users from shared resources.
+- Rapid elasticity: resources can be increased or decreased quickly as the demand changes.
+- Measured service: usage is monitored and billed.
+
+2. Cloud Service Models
+IaaS (Infrastructure as a Service):
+  Virtual machines, storage and networks. The user installs and manages the operating system and applications.
+  Examples: Amazon EC2, Google Compute Engine, Azure Virtual Machines
+PaaS (Platform as a Service):
+  A ready platform (runtime, database, tools) to build and deploy applications. The user manages only the
+  application and data. Examples: Google App Engine, Heroku, AWS Elastic Beanstalk
+SaaS (Software as a Service):
+  Complete software used through a browser. The provider manages everything.
+  Examples: Gmail, Google Docs, Microsoft 365, Dropbox
+
+3. Cloud Deployment Models
+Public cloud    : Owned by a provider and shared by many customers over the Internet. Low cost and easy scaling.
+Private cloud   : Used by a single organisation, on its own premises or hosted. More control and security, higher cost.
+Hybrid cloud    : A combination of public and private clouds; sensitive data stays private while the public cloud handles peak load.
+Community cloud : Shared by several organisations with common requirements (for example, universities or government departments).
+
+4. Hands-on Activity: Classifying Services
+  Service used                                           | Service model | Deployment model
+  Gmail (e-mail in the browser)                          | SaaS          | Public
+  Google Drive (file storage)                            | SaaS          | Public
+  Amazon EC2 (virtual server)                            | IaaS          | Public
+  Google App Engine (host a web app)                     | PaaS          | Public
+  University data centre used only by its departments    | IaaS          | Private
+  On-premises server plus Azure for extra load           | IaaS          | Hybrid
+
+5. Advantages and Challenges
+- Advantages: no hardware investment, pay only for use, quick scaling, automatic updates, access from
+  anywhere and easy backup.
+- Challenges: dependence on the Internet, data security and privacy concerns, limited control over the
+  infrastructure and possible vendor lock-in.
+
+Commands / script: Practical_10.sh (prints the service and deployment models and the classification table).
+
+Result:
+The basic concepts of cloud computing, the service models (IaaS, PaaS, SaaS) and the deployment models
+(public, private, hybrid, community) were studied and common services were classified.

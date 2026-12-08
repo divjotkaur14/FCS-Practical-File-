@@ -1,0 +1,50 @@
+Practical 8
+Title: Basic Linux Command-Line Operations: File Management, Navigation, Viewing and Help
+Lab No.: 17-19
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+Aim:
+To learn and execute basic Linux command-line operations for file management, directory navigation, file
+viewing and obtaining command help through the terminal.
+
+Theory:
+The terminal runs a shell (bash), which reads a command, executes it and shows the result. A command has
+the form command [options] [arguments]. Two shell features are used very often: redirection (> writes
+output to a file, >> appends to it) and pipes (| sends the output of one command to the input of another).
+
+1. File management and navigation
+  touch file           - Creates an empty file (or updates its time stamp)
+  echo "text" > file   - Writes text to a file (>> appends)
+  cp, mv, rm           - Copy, move/rename and delete files
+  mkdir, rmdir         - Create and remove directories
+  ls -l, cd, pwd       - List, change and show the current directory
+Observation: a workspace with a data directory is created, two files are made, text is written into one of
+them with > and >>, and the result is viewed with ls -l, cat and cat -n.
+
+2. Viewing and searching files
+  cat, head, tail, less - Display the whole file, its first lines, its last lines, or a page at a time
+  grep pattern file     - Prints the lines that contain the pattern (-c counts them, -i ignores case)
+  sort file             - Sorts the lines of a file
+  wc -l file            - Counts the lines of a file
+  find . -name "*.txt"  - Searches for files by name
+
+3. Obtaining help
+  man command      - Opens the full manual page (press q to quit)
+  command --help   - Prints a short summary of the usage and options
+  help command     - Help for built-in shell commands such as cd and pwd
+  whatis command   - One-line description of a command
+  type command     - Shows whether a command is built-in, an alias or a program
+  info command     - Opens the GNU info documentation
+
+Observation:
+grep apple finds the two lines containing the word apple, grep -c a counts the lines that contain the letter
+a, sort arranges the fruits alphabetically, wc -l counts four lines, and find locates the text file.
+ls --help and help pwd display help, and type ls shows where the command is found. whatis grep prints its
+one-line description, type cd shows that cd is a shell built-in, and help history displays the help of the
+built-in command history. man grep opens the full manual page of grep with its name, synopsis and
+description. Space scrolls down, /word searches and q quits.
+
+Result:
+Basic command-line operations for file management, navigation, viewing and help were performed
+successfully in the Linux terminal.

@@ -1,0 +1,41 @@
+Practical 9
+Title: Creating and Managing a GitHub Repository and Synchronising Local and Remote Repositories
+Lab No.: 20-21
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+Aim:
+To create and manage a GitHub repository and to synchronise local and remote repositories using basic Git commands.
+
+Theory:
+GitHub is a web service that hosts Git repositories. A repository on GitHub acts as the remote copy of a
+project; it allows backup, sharing and collaboration. The local repository and the remote repository are
+kept in step with git push (send local commits), git pull (fetch and merge remote commits) and git clone
+(copy a remote repository).
+
+Steps to create a repository on GitHub:
+1. Open github.com and sign in (or create an account).
+2. Click the + icon and choose New repository.
+3. Enter the repository name, an optional description, choose Public or Private, and click Create repository.
+4. Copy the repository URL (HTTPS or SSH). GitHub accepts a personal access token (HTTPS) or an SSH key for authentication.
+
+Commands used:
+  git remote add origin URL - Connects the local repository to the remote repository named origin
+  git remote -v             - Shows the remote repositories and their URLs
+  git push -u origin main   - Uploads the local commits of branch main and sets origin/main as upstream
+  git clone URL             - Creates a local copy of a remote repository
+  git pull                  - Downloads new commits from the remote and merges them
+  git fetch                 - Downloads new commits without merging
+
+Procedure and Observation:
+A repository is created, a first commit is made and the remote origin is connected and pushed. With GitHub
+the URL after git remote add origin is the address of the GitHub repository (for example
+https://github.com/username/repository.git).
+git remote -v lists the fetch and push address of origin, and git push -u origin main uploads the commit.
+git branch -vv shows that the local branch main now tracks origin/main.
+Next, a second copy of the remote repository is cloned, changed and pushed. The first copy then runs
+git pull and receives the new commit, so both copies and the remote contain the same history.
+
+Result:
+A remote repository was connected to a local repository, and changes were synchronised using git push,
+git clone and git pull.

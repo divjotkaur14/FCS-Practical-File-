@@ -1,0 +1,46 @@
+Practical 7
+Title: Version Control and Fundamental Git Operations
+Lab No.: 14-16
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+Aim:
+To understand the basic concepts of version control and to perform fundamental Git operations such as
+repository creation, staging, committing and viewing the commit history.
+
+Theory:
+Version control records the changes made to files over time so that earlier versions can be recovered,
+changes can be compared, and many people can work on the same project. Git is a distributed version
+control system: every developer has a complete copy of the repository with its full history. A file in
+Git moves through three areas:
+- Working directory: the files being edited.
+- Staging area (index): the changes selected for the next commit, added with git add.
+- Repository: the permanent history of commits, created with git commit.
+
+Git commands used:
+  git config                  - Sets the user name and e-mail used in commits
+  git init                    - Creates a new empty repository (the hidden .git directory)
+  git status                  - Shows changed, staged and untracked files (-s for short form)
+  git add file                - Moves changes to the staging area (git add . adds everything)
+  git commit -m "msg"         - Records the staged changes as a commit with a message
+  git log                     - Shows the commit history (--oneline for a compact view)
+  git diff                    - Shows the changes that are not yet staged
+  git show                    - Shows the details of a commit
+  git branch / git checkout   - Lists or creates branches / switches between branches
+  git merge                   - Combines another branch into the current branch
+
+Procedure and Observation:
+1. Configuration and repository creation: git config --global stores the name and e-mail of the author.
+   git init creates the repository in the folder gitdemo, and git status reports that the branch is main
+   and there are no commits yet.
+2. Staging and committing: two new files appear as untracked (??). After git add they are staged (A), and
+   git commit records them as the first commit, which is then seen in git log --oneline.
+3. Viewing changes and commit history: git diff shows the line added to README.md (marked with +). After
+   staging and committing it, git log lists both commits with author, date and message, and
+   git show --stat shows the files changed in the latest commit.
+4. Branching and merging: a branch named feature is created, a file is committed on it, and the branch is
+   merged into main. The graph in the last command shows both commits in the history.
+
+Result:
+A Git repository was created, files were staged and committed, and the commit history was viewed.
+Branching and merging were also performed.

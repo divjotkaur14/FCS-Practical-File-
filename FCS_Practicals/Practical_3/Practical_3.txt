@@ -1,0 +1,37 @@
+Practical 3
+Title: Directory-Oriented Commands: cd, pwd, mkdir and rmdir
+Lab No.: 5-6
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+Aim:
+To execute directory-oriented commands such as cd, pwd, mkdir and rmdir along with their options.
+
+Theory:
+Linux organises files in a tree-like hierarchy of directories that starts at the root directory /. Every
+user has a home directory (for example /home/divjot). A path can be absolute (starts from /) or relative
+(starts from the current directory).
+
+Commands and Options:
+1. pwd
+   Print Working Directory. Options: -L prints the logical path (symbolic links kept) and -P prints the physical path.
+2. cd
+   Change Directory. cd dir enters a directory, cd .. goes to the parent, cd ~ to the home directory, cd - to the previous directory.
+3. mkdir [options] name
+   Creates a new directory. Options: -p creates parent directories as needed (for example mkdir -p College/Sem1/OS),
+   -v prints a message for each created directory and -m sets the permissions.
+4. rmdir [options] name
+   Removes an empty directory. Option -p removes the directory and its empty parents and -v prints a message
+   for each removed directory. A directory that contains files cannot be removed by rmdir; rm -r is used for that.
+
+Execution:
+Directories are created with mkdir, nested directories with mkdir -p, the working directory is changed
+with cd and verified with pwd, and the directories are then removed with rmdir.
+
+Observation:
+rmdir refuses to delete a directory that is not empty (error: Directory not empty). The inner directory
+has to be removed first, and the outer one is then removed in the same command.
+
+Result:
+Directories were created, navigated and removed using cd, pwd, mkdir and rmdir, and the effect of their
+options was observed.

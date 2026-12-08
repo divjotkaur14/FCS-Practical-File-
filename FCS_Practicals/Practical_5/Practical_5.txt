@@ -1,0 +1,46 @@
+Practical 5
+Title: Process Creation and Management using fork(), exec() and wait()
+Lab No.: 9-10
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+Aim:
+To write programs that create and manage processes using the system calls fork(), exec() and wait(), and
+to study parent-child relationships and the process life cycle in Linux.
+
+Theory:
+A process is a program in execution. Every process has a unique process ID (PID) and a parent process ID
+(PPID). Linux creates new processes with the following system calls:
+- fork() creates a new (child) process which is a copy of the calling (parent) process. It returns 0 to the
+  child, the PID of the child to the parent, and -1 on failure.
+- exec() family (execl, execlp, execv, ...) replaces the current process image with a new program. The PID
+  does not change and the code after a successful exec is never executed.
+- wait() / waitpid() makes the parent wait until a child terminates and collects its exit status. If the
+  parent does not wait, a terminated child stays as a zombie until it is collected. If the parent dies
+  first, the child becomes an orphan and is adopted by the init process.
+
+Programs (in this folder):
+Part A: fork() and wait()      -> Practical_5_PartA.c
+  The parent calls fork(). The child prints its own PID and the PID of its parent. The parent waits for the
+  child with wait() and prints the message afterwards, so the output order is always child first, then parent.
+
+Part B: exec()                 -> Practical_5_PartB.c
+  The child process replaces itself with the ls -l program using execlp(), so the listing is printed by the
+  new program image. The parent waits and then prints the exit status of the child.
+
+Part C: Process life cycle     -> Practical_5_PartC.c
+  The child is created, sleeps for one second and exits with the status 7. The parent uses waitpid() and the
+  macros WIFEXITED and WEXITSTATUS to read the exit status of the child.
+
+Process states:
+The ps command shows the state of a process in the STAT column (a background sleep process and the shell
+were observed).
+  R : Running or ready to run
+  S : Sleeping (waiting for an event)
+  D : Uninterruptible sleep (usually waiting for I/O)
+  T : Stopped
+  Z : Zombie (terminated, but not yet collected by the parent)
+
+Result:
+Processes were created and managed using fork(), exec() and wait(). The parent-child relationship and the
+life cycle (creation, running, waiting and termination) of processes were observed.

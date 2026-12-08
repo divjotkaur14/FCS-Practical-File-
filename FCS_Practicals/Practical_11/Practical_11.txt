@@ -1,0 +1,42 @@
+Practical 11
+Title: Creating and Configuring a Cloud-Based Virtual Machine and Performing Basic Linux Operations
+Lab No.: 24-25
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+Aim:
+To create and configure a cloud-based virtual machine and to perform basic Linux operations on it.
+
+Theory:
+A cloud virtual machine (VM) is a virtual computer rented from a cloud provider (IaaS). It is created from
+an image (for example Ubuntu 24.04), runs on the provider's servers and is accessed remotely using SSH.
+Amazon EC2 is used here as the example; Microsoft Azure and Google Cloud follow nearly the same steps.
+
+Steps to create the virtual machine:
+1. Sign in to the cloud console (AWS Management Console) and open the EC2 service.
+2. Click Launch instance and enter a name for the instance.
+3. Choose the operating system image (AMI): Ubuntu Server 24.04 LTS.
+4. Choose the instance type, for example t2.micro (free-tier eligible) with 1 vCPU and 1 GB RAM.
+5. Create a key pair (a .pem file) for secure login and save it safely.
+6. In network settings, create a security group that allows SSH (port 22).
+7. Keep the default storage (8 GB) and click Launch instance. After a short time the instance state becomes
+   Running and a public IP address is shown.
+
+Connecting to the virtual machine:
+The private key file must be readable only by the owner, and then the VM is reached with SSH using the
+public IP address:
+  chmod 400 mykey.pem
+  ssh -i mykey.pem ubuntu@<public-ip-address>
+
+Basic Linux operations on the virtual machine:
+After login, the VM is checked like any Linux system: operating system and kernel version, CPU, memory and
+disk space. Files and directories are then created and managed with the commands learned in the earlier
+experiments.
+
+Stopping the virtual machine:
+A cloud VM is billed while it is running. After the experiment the instance is stopped (to keep it) or
+terminated (to delete it) from the console to avoid unnecessary charges.
+
+Result:
+A cloud-based virtual machine was created, configured and accessed through SSH, and basic Linux operations
+were performed on it.

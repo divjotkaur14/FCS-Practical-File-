@@ -1,0 +1,52 @@
+Practical 6
+Title: Linux Memory Management Commands and System Calls
+Lab No.: 11-13
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+Aim:
+To implement Linux memory management commands (free, vmstat), to use the memory allocation system calls
+(malloc, sbrk) and to analyse how memory is allocated and used by running processes.
+
+Theory:
+Linux uses virtual memory: every process sees its own private address space, which the kernel maps to
+physical RAM in fixed-size blocks called pages (normally 4 KB). When RAM is full, rarely used pages are
+moved to the swap area. The address space of a process is divided into these segments:
+  Text       : Machine code of the program (read-only)
+  Data / BSS : Global and static variables (initialised / uninitialised)
+  Heap       : Dynamic memory obtained by malloc(); grows upward by moving the program break
+  Stack      : Local variables and function-call information; grows downward
+
+1. The free command
+free reports the total, used, free, shared, buffer/cache and available memory.
+Options: -h (human readable), -m (megabytes), -s n (repeat every n seconds), -t (show a total line).
+
+2. The vmstat command
+vmstat reports statistics about processes, memory, swap, I/O, system activity and CPU. vmstat 1 5 prints
+one report per second, five times. The first line gives averages since the system booted.
+  r / b                   : Processes waiting to run / in uninterruptible sleep
+  swpd, free, buff, cache : Virtual memory used, idle memory, memory used as buffers and as cache (KB)
+  si / so                 : Memory swapped in from / out to disk
+  bi / bo                 : Blocks received from / sent to block devices
+  in / cs                 : Interrupts and context switches per second
+  us, sy, id, wa, st      : CPU time in user code, kernel code, idle, waiting for I/O and stolen by hypervisor (%)
+
+3. Memory allocation system calls: malloc() and sbrk()   (program: Practical_6.c)
+malloc(n) allocates n bytes on the heap and returns a pointer to them; free() releases the memory.
+Internally, malloc obtains memory from the kernel by moving the program break (the end of the heap) with
+the system call brk() / sbrk(). sbrk(0) returns the current program break and sbrk(n) increases it by n
+bytes and returns the old break.
+Observation: the pointer returned by malloc lies inside the heap, the first sbrk(4096) call returns the old
+break, and the break afterwards is exactly 4096 bytes (0x1000) higher.
+
+4. Analysing memory used by processes
+The command ps -eo pid,user,%mem,rss,comm --sort=-%mem lists the processes that use the most memory.
+The file /proc/self/status shows the memory of the current process: VmSize is the total virtual memory,
+VmRSS is the part currently in physical RAM, VmData is the data/heap size and VmStk is the stack size.
+The file /proc/meminfo shows the memory of the whole system.
+VmRSS is smaller than VmSize because only the pages that a process has actually touched are kept in RAM;
+the rest of the virtual address space is not backed by physical memory.
+
+Result:
+Memory management commands free and vmstat were executed, memory was allocated using malloc() and sbrk(),
+and the memory used by running processes was analysed.

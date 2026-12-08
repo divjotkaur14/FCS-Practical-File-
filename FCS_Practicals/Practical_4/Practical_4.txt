@@ -1,0 +1,45 @@
+Practical 4
+Title: Basic and User Status Commands
+Lab No.: 7-8
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+Aim:
+To execute the basic and user status commands su, sudo, man, help, history, who, whoami, id, uname,
+uptime, free, tty, cal, date, hostname, reboot and clear along with their options.
+
+Commands:
+  su        - Switch to another user (the root user if no name is given). Example: su - username starts a login shell of that user
+  sudo      - Runs a single command with administrator (root) privileges. Example: sudo apt update
+  man       - Displays the manual page of a command. Example: man ls; press q to quit
+  help      - Displays help for shell built-in commands. Example: help cd
+  history   - Lists the commands entered earlier. Example: history 5, history -c (clear)
+  who       - Shows the users currently logged in. Example: who -a, who -b (last boot)
+  whoami    - Prints the name of the current user
+  id        - Prints the user ID, group ID and groups of the user. Example: id -u, id -g
+  uname     - Prints system information. Options: -a all, -r kernel release, -s kernel name
+  uptime    - Shows how long the system has been running and the load average. Example: uptime -p (pretty)
+  free      - Shows the memory usage. Options: -h human readable, -m in MB
+  tty       - Prints the file name of the terminal
+  cal       - Displays a calendar. Example: cal 2026, cal 12 2026
+  date      - Displays or sets the date and time. Example: date +"%d-%m-%Y"
+  hostname  - Shows or sets the name of the computer. Example: hostname -I (IP address)
+  reboot    - Restarts the system. Example: sudo reboot
+  clear     - Clears the terminal screen. Shortcut: Ctrl + L
+
+The commands su and reboot are explained with their syntax, because su needs the password of another user
+and reboot restarts the machine. All the other commands were executed in the terminal.
+
+Observation:
+- whoami prints the current user and id prints the numeric user and group IDs.
+- uname -a gives the kernel name, release and architecture; uptime gives the running time with load averages.
+- date prints the date and time (also in a custom format), tty prints the terminal name and who lists the logged-in users.
+- help cd describes the built-in command cd. history lists the commands typed in the session with their
+  numbers (a command can be re-run with !number), free -h shows the total, used and free memory in readable
+  units, and clear clears the screen.
+- sudo whoami runs the command with administrator rights, so it prints root. cal displays the calendar of the
+  current month, who -a shows the system boot time and the login sessions, and uptime -p prints the running
+  time in words. man ls opens the manual page of ls; the key q quits the page.
+
+Result:
+The basic and user status commands of Linux were executed and their options were studied.

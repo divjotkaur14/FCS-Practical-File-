@@ -1,0 +1,45 @@
+Practical 12
+Title: Virtualization: Creating and Using a Virtual Machine
+Lab No.: 26-28
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+Aim:
+To understand the concept of virtualization by creating and using a virtual machine in a virtualization environment.
+
+Theory:
+Virtualization is the technique of creating a virtual version of hardware (CPU, memory, disk, network) so
+that several operating systems can run at the same time on one physical computer. The software that
+creates and manages virtual machines is called a hypervisor (virtual machine monitor). The physical
+computer is the host and each virtual machine runs a guest operating system.
+- Type 1 (bare-metal) hypervisors run directly on the hardware, for example VMware ESXi, Xen and KVM.
+  They are used in servers and data centres.
+- Type 2 (hosted) hypervisors run as an application on a host operating system, for example Oracle
+  VirtualBox and VMware Workstation. They are used on personal computers.
+
+Steps to create a virtual machine in VirtualBox:
+1. Install Oracle VirtualBox and download the Ubuntu ISO image.
+2. Click New, enter the name of the VM, select the ISO image, and choose type Linux and version Ubuntu (64-bit).
+3. Allocate the hardware: base memory (for example 2048 MB) and 2 processors.
+4. Create a virtual hard disk (VDI, dynamically allocated, for example 25 GB).
+5. Click Start. The VM boots from the ISO and Ubuntu is installed in it in the same way as on a real computer.
+6. After the installation, install the Guest Additions for a better screen, shared clipboard and shared folders.
+7. Use Machine > Take Snapshot to save the state of the VM so that it can be restored later.
+
+Observation:
+The first page of the New Virtual Machine wizard takes the VM name, the VM folder, the ISO image, and the
+operating system type and version; the next pages ask for the memory, the processors and the virtual hard disk.
+The Ubuntu virtual machine runs inside the VirtualBox window like a normal computer. Settings > About shows
+that it is a VirtualBox guest with its own memory, processors and disk.
+
+Advantages of virtualization:
+- Better use of hardware: many VMs share one physical machine.
+- Isolation: a fault or virus in one VM does not affect the others.
+- Easy backup, cloning and migration using snapshots and images.
+- Safe environment for testing different operating systems and software.
+
+Commands / script: Practical_12.sh (VBoxManage steps on the host and verification commands inside the guest).
+
+Result:
+The concept of virtualization was studied, a virtual machine was created and used in a virtualization
+environment, and the virtualization details of the guest system were verified.

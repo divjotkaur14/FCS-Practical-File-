@@ -1,0 +1,53 @@
+Practical 13
+Title: System Performance Monitoring using top, htop, vmstat, iostat and free
+Lab No.: 29-30
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+Aim:
+To analyse computer system performance by monitoring CPU utilisation, memory usage, disk activity and
+running processes using the Linux monitoring commands top, htop, vmstat, iostat and free.
+
+1. top
+top shows a live, continuously updated view of the running processes and of the overall CPU and memory usage.
+  load average               : Average number of runnable processes over the last 1, 5 and 15 minutes
+  Tasks                      : Total number of processes and how many are running, sleeping, stopped or zombie
+  %Cpu(s): us, sy, ni, id, wa: CPU time in user programs, kernel, nice processes, idle and waiting for disk I/O
+  MiB Mem / MiB Swap         : Total, free, used and cache memory; swap usage
+  PID, USER, PR, NI          : Process ID, owner, priority and nice value
+  VIRT, RES, SHR             : Virtual, resident (physical) and shared memory of the process
+  S, %CPU, %MEM, TIME+       : State, CPU and memory share, and total CPU time used
+Keys inside top: q quits, M sorts by memory, P sorts by CPU, k kills a process, 1 shows each CPU core
+separately and h shows help.
+
+2. htop
+htop is an improved, colourful and interactive version of top. It is installed with sudo apt install htop
+and started with htop. The top of the screen shows a bar for every CPU core together with the memory and
+swap bars, and below them is the process list that can be scrolled, searched (F3), filtered (F4), shown as
+a tree (F5), sorted (F6) and used to kill a process (F9). F10 quits.
+
+3. vmstat and free
+vmstat 1 5 prints five reports at one-second intervals. The columns r and b show the process queue, si/so
+show swapping, bi/bo show disk blocks read and written, cs shows context switches and us, sy, id, wa show
+the CPU percentages. free -h shows the memory usage. A high wa value indicates a disk bottleneck and a high
+us value indicates a CPU-bound workload.
+
+4. iostat
+iostat reports CPU statistics and the input/output activity of storage devices. It belongs to the sysstat
+package, which is installed with sudo apt install sysstat.
+  iostat         - CPU and device summary since boot
+  iostat -x 1 3  - extended statistics, 3 reports, 1 second apart
+  iostat -d -h   - only device report in human-readable units
+  tps (r/s, w/s)        : Transfers (reads / writes) per second to the device
+  kB_read/s, kB_wrtn/s  : Data read from and written to the device per second
+  await                 : Average time in milliseconds for I/O requests to be served
+  %util                 : Percentage of time the device was busy; close to 100% means saturation
+
+5. Disk usage and process monitoring
+df -h shows the used and available space of the file systems, /proc/diskstats holds the raw disk activity
+counters that iostat reads, ps -eo pid,user,%cpu,%mem,comm --sort=-%cpu lists the processes that use the
+most CPU, and uptime gives the load average.
+
+Result:
+System performance was analysed by monitoring CPU utilisation, memory usage, disk activity and running
+processes using top, htop, vmstat, iostat and free.

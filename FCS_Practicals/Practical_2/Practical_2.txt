@@ -1,0 +1,61 @@
+Practical 2
+Title: Basic Commands of Linux OS: Navigation, File Manipulation and Viewing
+Lab No.: 3-4
+Name: Divjot Kaur | Roll No: 2610990249
+Subject: Fundamentals of Computer Science (26CSE0107)
+
+Aim:
+To study and execute the basic commands of Linux for navigation (ls, cd), file manipulation (cp, mv, rm)
+and viewing (cat, less), and the commands whereis and whatis, along with their options.
+
+1. Navigation Commands
+1. ls [options] [directory]
+   Lists the files and directories of the current (or given) directory.
+     -l : Long listing: permissions, owner, size and modification time
+     -a : Shows all files including hidden files (names beginning with a dot)
+     -h : With -l, prints sizes in human-readable form (K, M, G)
+     -R : Lists sub-directories recursively
+     -t : Sorts by modification time, newest first
+2. cd [directory]
+   Changes the current working directory. cd .. moves one level up, cd ~ (or only cd) goes to the home
+   directory, cd - returns to the previous directory and cd / goes to the root directory.
+3. pwd
+   Prints the full path of the current working directory.
+
+2. File Manipulation Commands
+4. cp source destination
+   Copies a file. The option -r copies directories recursively and -i asks before overwriting.
+5. mv source destination
+   Moves a file or directory to another location, or renames it when the destination is in the same directory.
+6. rm file
+   Removes a file. The option -i asks for confirmation, -r removes directories with their contents and -f
+   forces removal without asking. Deleted files cannot be recovered from a trash folder, so the command
+   must be used with care.
+Observation: a.txt is created, copied to b.txt, b.txt is moved into the docs directory as c.txt, and
+finally a.txt is removed. The whereis and type commands are also shown.
+
+3. Viewing Commands
+7. cat file
+   Displays the complete content of a file. cat -n numbers the lines.
+8. less file
+   Displays a file one screen at a time. Space moves forward one page, b moves back one page, /word
+   searches for a word, and q quits. Unlike cat, a large file can be scrolled in both directions.
+9. head and tail
+   head -n 5 file shows the first five lines and tail -n 5 file shows the last five lines.
+   wc -l file counts the lines.
+Observation: less /etc/passwd shows the file one screen at a time; the : at the bottom is the prompt of
+less; Space scrolls down and q quits.
+
+4. whereis and whatis
+10. whereis command
+    Locates the binary file, the source code and the manual page of a command.
+    Example: whereis gcc prints the paths of the gcc files.
+11. whatis command
+    Prints a one-line description of a command taken from the manual page database.
+    Example: whatis ls prints ls (1) - list directory contents.
+Observation: whatis gives the one-line description of ls, cp and mv, and whereis gives the location of
+the ls binary and its manual page, and of gcc.
+
+Result:
+The basic navigation, file manipulation and viewing commands of Linux were executed successfully and
+their options were studied.
